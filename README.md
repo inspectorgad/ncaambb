@@ -103,6 +103,8 @@ The **Today's story** cards above the table, and the **±** and **Trend** column
 
 Click any team name to open its page.
 
+**Site header:** the **Women's** link (top right) opens the [women's dashboard](https://inspectorgad.github.io/ncaawbb/); ◐ switches light and dark mode.
+
 **Header:** a band in the school's colors with its logo, AP rank (if ranked), mascot, conference and record, plus a **Last 5** strip of recent results (W/L; hover a box for the date, score and opponent). **← All teams** returns to the table with your sort and filters kept.
 
 **Summary tiles:**
