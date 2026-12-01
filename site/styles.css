@@ -96,6 +96,11 @@ header.top {
 .top h1 a { color: inherit; }
 .updated { color: var(--text-secondary); font-size: 13px; order: 3; flex-basis: 100%; }
 @media (min-width: 720px) { .updated { order: 0; flex-basis: auto; } }
+/* link to the twin dashboard (men's <-> women's), pushed right next to the theme button */
+.site-switch {
+  margin-left: auto; font-size: 13px; border: 1px solid var(--border); border-radius: 6px; padding: 1px 10px;
+}
+.site-switch + .theme-toggle { margin-left: 0; }
 .theme-toggle {
   margin-left: auto; background: none; border: 1px solid var(--border);
   border-radius: 6px; padding: 2px 10px; cursor: pointer; color: var(--text-secondary);
