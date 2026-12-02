@@ -121,6 +121,7 @@ header.top {
 .badge .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
 .badge[data-status="ok"] .dot { background: var(--good); }
 .badge[data-status="stale"] .dot { background: var(--warning); }
+.badge[data-status="uploaded"] .dot { background: var(--accent); }
 .badge[data-status="failed"] .dot { background: var(--critical); }
 .badge[data-status="not_current"] .dot,
 .badge[data-status="not_configured"] .dot { background: transparent; border: 1.5px solid var(--neutral); }

@@ -6,6 +6,7 @@
 Per source, the outcome is one of:
   ok           downloaded and parsed today
   stale        failed today; using its last good data (<= stale_max_days old)
+  uploaded     failed today; using a file you uploaded to data/manual/ (<= stale_max_days old)
   failed       failed today and no recent good data
   not_current  the source's data predates this season (e.g. NET before December)
   not_configured  the source needs setup that is missing (e.g. an API key)
@@ -54,7 +55,7 @@ class SourceStatus:
 
     @property
     def usable(self) -> bool:
-        return self.status in ("ok", "stale")
+        return self.status in ("ok", "stale", "uploaded")
 
 
 @dataclass
@@ -120,7 +121,7 @@ def _use_manual(name, source, cfg, crosswalk, today, max_days, paths, cached, st
         log.error("%s: uploaded file in data/manual/ is unusable (%s: %s)", name, type(exc).__name__, exc)
         return False
     frames.append(rows)
-    status.status, status.teams = "stale", len(wide)
+    status.status, status.teams = "uploaded", len(wide)
     status.data_date, status.note = day.isoformat(), "your uploaded file"
     log.warning("%s failed (%s); using your uploaded file from %s", name, status.error, day)
     return True
@@ -240,7 +241,7 @@ def main(argv: list[str] | None = None) -> int:
     except RuntimeError as exc:
         log.error("%s", exc)
         return 1
-    broken = [s.source for s in statuses if s.status in ("failed", "stale")]
+    broken = [s.source for s in statuses if s.status in ("failed", "stale", "uploaded")]
     limit = load_sources_config().get("max_failed_sources", 3)
     if len(broken) >= limit:
         log.error("too many sources failed today: %s", broken)

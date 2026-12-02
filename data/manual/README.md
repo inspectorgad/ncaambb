@@ -18,5 +18,5 @@ Rules:
   ignored, so upload a fresh copy every couple of days.
 - It's only used when the automatic download fails, and only if it's newer
   than the last successful download.
-- The site marks it as stale, with the upload date, so it's clear it isn't live.
+- The site's badge shows **Uploaded** (blue dot) with the upload date, so it's clear it isn't a live download.
 - Next season the team file name changes (e.g. `2028_team_results.csv`).
