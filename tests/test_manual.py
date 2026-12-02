@@ -88,3 +88,8 @@ def test_uploaded_player_file_is_used(fixtures_dir, tmp_path):
 
     df, label = players._torvik(2027, TODAY, tmp_path / "cache", Refuses(), up)
     assert df is not None and label == "stale (2026-11-18, your uploaded file)"
+
+
+def test_browser_name_for_player_file_is_recognized(tmp_path):
+    (tmp_path / "trank_data.csv").write_text("x")
+    assert manual.find("torvik_players", 2027, dt.date.today(), 3, tmp_path) is not None
