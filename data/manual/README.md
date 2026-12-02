@@ -7,7 +7,7 @@ it here. The update uses it in place of the blocked download.
 | Source | Open this in your browser | Saved file name (keep it) |
 |---|---|---|
 | Torvik team ratings | https://barttorvik.com/2027_team_results.csv | `2027_team_results.csv` |
-| Torvik player stats | https://barttorvik.com/getadvstats.php?year=2027&csv=1 | `getadvstats.php` or `getadvstats.csv` (any name starting with `getadvstats`) |
+| Torvik player stats | https://barttorvik.com/getadvstats.php?year=2027&csv=1 | `trank_data.csv` (or any name starting with `getadvstats` or `trank_data`) |
 
 Upload: on GitHub, open this folder, then **Add file → Upload files**, and
 commit to `main`. Uploading a file with the same name replaces the old one.

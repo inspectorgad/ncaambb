@@ -23,7 +23,7 @@ MANUAL_DIR = DATA_DIR / "manual"
 # key -> file-name patterns, as browsers save them ("{season}" is filled in)
 PATTERNS = {
     "torvik": ["*{season}_team_results*.csv"],
-    "torvik_players": ["getadvstats*"],
+    "torvik_players": ["getadvstats*", "trank_data*"],  # browsers name it either way
 }
 
 _DATE = re.compile(r"(\d{4}-\d{2}-\d{2})")
