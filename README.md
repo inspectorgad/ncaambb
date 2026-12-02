@@ -296,7 +296,7 @@ The home-court value and the 11-point typical miss are set in `config/weights.ya
 
 The badges under the title show each source's status on the latest run:
 - **OK** (green dot): downloaded today.
-- **Stale** (amber dot): today's download failed, so the last good data (up to 3 days old) is in use.
+- **Stale** (amber dot): today's download failed, so the last good data (up to 3 days old) is in use. Hover over the badge to see the date. "Your uploaded file" means it's a copy you downloaded yourself (see [Files you upload yourself](https://github.com/inspectorgad/ncaambb#files-you-upload-yourself) in the README).
 - **Failed** (red dot): no usable data.
 - **Not yet this season** (hollow dot): the source still shows last season, e.g. NET before early December.
 - **No API key** (hollow dot): the source needs a key that isn't set up, e.g. CBBD without the `CBBD_API_KEY` secret.
@@ -327,6 +327,12 @@ Output (only the history snapshots are committed; the rest is rebuilt each run):
 - `data/latest/<source>.csv`: the last good data from each source. If a source fails, this is reused for up to 3 days.
 
 Composite weights live in `config/weights.yaml`, and the source URLs in `config/sources.yaml`.
+
+## Files you upload yourself
+
+When a site refuses the update's automatic download (Torvik has been blocking GitHub's servers), you can download the file in your own browser and upload it to [`data/manual/`](data/manual/) (on GitHub: **Add file → Upload files**, commit to `main`). The update uses it only when the automatic download fails, only if it's newer than the last successful download, and for 3 days from the upload. Its badge shows "Stale" with the upload date. [`data/manual/README.md`](data/manual/README.md) lists the links and file names:
+- **Torvik team ratings:** https://barttorvik.com/2027_team_results.csv
+- **Torvik player stats:** https://barttorvik.com/getadvstats.php?year=2027&csv=1
 
 ## Automation (GitHub Actions)
 
