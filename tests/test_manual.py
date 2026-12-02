@@ -52,7 +52,7 @@ def test_uploaded_torvik_file_is_used_when_download_fails(fixtures_dir, tmp_path
     (up / "2027_team_results_2026-11-18.csv").write_bytes(torvik_csv(fixtures_dir))
     table, st = _run(fixtures_dir, tmp_path, up)
     tv = st["torvik"]
-    assert (tv.status, tv.data_date, tv.note) == ("stale", "2026-11-18", "your uploaded file")
+    assert (tv.status, tv.data_date, tv.note) == ("uploaded", "2026-11-18", "your uploaded file")
     assert tv.teams > 300
     assert table["pred_n"].max() == 5  # Torvik is back in the composite
 
@@ -87,7 +87,7 @@ def test_uploaded_player_file_is_used(fixtures_dir, tmp_path):
             raise players.requests.ConnectionError("403")
 
     df, label = players._torvik(2027, TODAY, tmp_path / "cache", Refuses(), up)
-    assert df is not None and label == "stale (2026-11-18, your uploaded file)"
+    assert df is not None and label == "uploaded (2026-11-18)"
 
 
 def test_browser_name_for_player_file_is_recognized(tmp_path):

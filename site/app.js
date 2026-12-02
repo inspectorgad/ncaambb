@@ -36,7 +36,7 @@ const HELP = {
 const helpLink = (href, text) =>
   `<a class="help-link" href="${href}">ⓘ ${text}</a>`;
 const STATUS_TEXT = {
-  ok: "OK", stale: "Stale", failed: "Failed", not_current: "Not yet this season", not_configured: "No API key",
+  ok: "OK", stale: "Stale", uploaded: "Uploaded", failed: "Failed", not_current: "Not yet this season", not_configured: "No API key",
 };
 
 const state = {
@@ -189,7 +189,8 @@ function renderHeader() {
   $("#badges").innerHTML = meta.sources.map((s) => {
     const label = SOURCE_LABELS[s.source] || s.source;
     const detail = s.status === "ok" ? `${s.teams} teams`
-      : s.status === "stale" ? `using ${s.note ? `${s.note} from` : "data from"} ${s.data_date}`
+      : s.status === "stale" ? `today's download failed; using data from ${s.data_date}`
+      : s.status === "uploaded" ? `today's download failed; using your uploaded file from ${s.data_date}`
       : s.status === "not_current" ? `latest data ${s.data_date}`
       : s.status === "not_configured" ? "add the API key as a GitHub Actions secret"
       : (s.error || "");
@@ -1054,7 +1055,9 @@ async function renderPlayers() {
   }
   if (!location.hash.startsWith("#/players")) return;
   const tv = doc.sources?.torvik || "";
-  const note = tv === "ok" ? "" : tv.startsWith("stale")
+  const note = tv === "ok" ? "" : tv.startsWith("uploaded")
+    ? ` Box plus/minus is from a Torvik file you uploaded (${esc(tv.replace(/^uploaded \(|\)$/g, ""))}).`
+    : tv.startsWith("stale")
     ? ` Box plus/minus is from Torvik's last good file (${esc(tv.replace(/^stale \(|\)$/g, ""))}).`
     : " Torvik is unavailable today, so box plus/minus is left out.";
   $("#app").innerHTML = `

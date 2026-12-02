@@ -247,7 +247,7 @@ def _torvik(season: int, today: dt.date, cache_dir: Path, session,
                 break
         if hit:
             raw, day = hit
-            options.append((day, 0, raw, f"stale ({day.isoformat()}, your uploaded file)"))
+            options.append((day, 0, raw, f"uploaded ({day.isoformat()})"))
         for day, _, raw, label in sorted(options, key=lambda o: (o[0], o[1]), reverse=True):
             try:
                 return parse_torvik(raw), label
