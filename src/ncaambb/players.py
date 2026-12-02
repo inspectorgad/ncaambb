@@ -34,6 +34,7 @@ import pandas as pd
 import requests
 from rapidfuzz import fuzz
 
+from . import manual
 from .fetching import NotConfigured, fetch_bytes
 
 log = logging.getLogger("ncaambb")
@@ -223,8 +224,10 @@ def _fetch_cbbd(season: int, session: requests.Session | None) -> bytes:
     return fetch_bytes(CBBD_URL.format(season=season), session, headers={"Authorization": f"Bearer {key}"})
 
 
-def _torvik(season: int, today: dt.date, cache_dir: Path, session) -> tuple[pd.DataFrame | None, str]:
-    """Fresh Torvik file, else a cached one up to STALE_DAYS old, else None."""
+def _torvik(season: int, today: dt.date, cache_dir: Path, session,
+            manual_dir: Path | None = None) -> tuple[pd.DataFrame | None, str]:
+    """Fresh Torvik file, else the newest of a cached one or one you uploaded to
+    data/manual/ (up to STALE_DAYS old), else None."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     try:
         raw = fetch_bytes(TORVIK_URL.format(season=season), session)
@@ -235,10 +238,21 @@ def _torvik(season: int, today: dt.date, cache_dir: Path, session) -> tuple[pd.D
         return df, "ok"
     except Exception as exc:  # noqa: BLE001 - fall back to cache
         log.warning("torvik players failed (%s: %s)", type(exc).__name__, exc)
+        options = []  # (date, bytes, label); newest first, downloads win ties
+        hit = manual.find("torvik_players", season, today, STALE_DAYS, manual_dir)
         for path in sorted(cache_dir.glob("torvik_players_*.csv"), reverse=True):
             day = dt.date.fromisoformat(path.stem.rsplit("_", 1)[1])
             if (today - day).days <= STALE_DAYS:
-                return parse_torvik(path.read_bytes()), f"stale ({day.isoformat()})"
+                options.append((day, 1, path.read_bytes(), f"stale ({day.isoformat()})"))
+                break
+        if hit:
+            raw, day = hit
+            options.append((day, 0, raw, f"stale ({day.isoformat()}, your uploaded file)"))
+        for day, _, raw, label in sorted(options, key=lambda o: (o[0], o[1]), reverse=True):
+            try:
+                return parse_torvik(raw), label
+            except ValueError as bad:
+                log.error("torvik players: %s file unusable (%s)", label, bad)
         return None, "unavailable"
 
 
@@ -272,7 +286,8 @@ def write(players: list[dict], site_data: Path, as_of: str, season: int, sources
 
 
 def run(season: int, today: dt.date, crosswalk, site_data: Path, cache_dir: Path,
-        session: requests.Session | None = None, fixtures: Path | None = None) -> dict[str, Any]:
+        session: requests.Session | None = None, fixtures: Path | None = None,
+        manual_dir: Path | None = None) -> dict[str, Any]:
     """Build and write player ratings; never fails the daily run."""
     try:
         if fixtures:
@@ -280,7 +295,7 @@ def run(season: int, today: dt.date, crosswalk, site_data: Path, cache_dir: Path
             torvik, tv_status = parse_torvik(_read_fixture(next(fixtures.glob("torvik_players*")))), "ok"
         else:
             cbbd = parse_cbbd(_fetch_cbbd(season, session))
-            torvik, tv_status = _torvik(season, today, cache_dir, session)
+            torvik, tv_status = _torvik(season, today, cache_dir, session, manual_dir)
         players = build(cbbd, torvik, crosswalk)
         matched = sum(1 for p in players if p["metrics"]["bpm"]["value"] is not None)
         sources = {"cbbd": "ok", "torvik": tv_status, "torvik_matched": matched}

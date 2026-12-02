@@ -30,6 +30,8 @@ jobs:
       active: ${{ steps.season.outputs.active }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: dates files uploaded to data/manual/
 
       - uses: actions/setup-python@v5
         with:

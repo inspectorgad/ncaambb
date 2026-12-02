@@ -189,7 +189,7 @@ function renderHeader() {
   $("#badges").innerHTML = meta.sources.map((s) => {
     const label = SOURCE_LABELS[s.source] || s.source;
     const detail = s.status === "ok" ? `${s.teams} teams`
-      : s.status === "stale" ? `using data from ${s.data_date}`
+      : s.status === "stale" ? `using ${s.note ? `${s.note} from` : "data from"} ${s.data_date}`
       : s.status === "not_current" ? `latest data ${s.data_date}`
       : s.status === "not_configured" ? "add the API key as a GitHub Actions secret"
       : (s.error || "");

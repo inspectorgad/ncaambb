@@ -29,7 +29,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import DATA_DIR, EASTERN, PROJECT_ROOT, build_site_data, composite, players, team_details, today_eastern
+from . import DATA_DIR, EASTERN, PROJECT_ROOT, build_site_data, composite, manual, players, team_details, today_eastern
 from .config import load_sources_config
 from .crosswalk import Crosswalk
 from .fetching import NotConfigured, make_session
@@ -50,6 +50,7 @@ class SourceStatus:
     data_date: str | None = None
     unmatched: list[str] = field(default_factory=list)
     error: str | None = None
+    note: str | None = None  # e.g. "your uploaded file" when data/manual/ was used
 
     @property
     def usable(self) -> bool:
@@ -61,6 +62,7 @@ class Paths:
     cache: Path = DATA_DIR / "latest"
     site_data: Path = PROJECT_ROOT / "site" / "data"
     raw: Path | None = DATA_DIR / "raw"
+    manual: Path = manual.MANUAL_DIR
 
 
 def find_fixture(fixtures: Path, source: str) -> Path:
@@ -84,6 +86,44 @@ def load_cached(cache: Path, source: str, today: dt.date, max_days: int) -> pd.D
         return None
     age = (today - dt.date.fromisoformat(str(rows["as_of"].iloc[0]))).days
     return rows if age <= max_days else None
+
+
+def _rows(name: str, source, raw: bytes, crosswalk: Crosswalk, as_of: str,
+          status: SourceStatus) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Raw download -> (long rows, wide table), validated and mapped to team ids."""
+    wide = source.parse(raw)
+    validate_wide(wide, name, min_teams=source.min_teams)
+    wide, unmatched = crosswalk.apply(name, wide)
+    status.unmatched = unmatched
+    if len(unmatched) > MAX_UNMATCHED:
+        raise ValueError(f"{len(unmatched)} unknown team names: {unmatched[:10]}")
+    if unmatched:
+        log.warning("%s: unmatched team names %s (add to data/aliases.csv)", name, unmatched)
+    # ESPN's name fields only seed teams.csv; keep them out of the metrics.
+    wide = wide.drop(columns=[c for c in wide.columns if c.startswith("espn_")])
+    return to_long(wide, name, as_of), wide
+
+
+def _use_manual(name, source, cfg, crosswalk, today, max_days, paths, cached, status, frames) -> bool:
+    """Use a file uploaded to data/manual/ when it is newer than the saved download."""
+    if name not in manual.PATTERNS:
+        return False
+    hit = manual.find(name, cfg["season"], today, max_days, paths.manual)
+    if hit is None:
+        return False
+    raw, day = hit
+    if cached is not None and day <= dt.date.fromisoformat(str(cached["as_of"].iloc[0])):
+        return False
+    try:
+        rows, wide = _rows(name, source, raw, crosswalk, day.isoformat(), status)
+    except Exception as exc:  # a bad upload must not hide the saved data
+        log.error("%s: uploaded file in data/manual/ is unusable (%s: %s)", name, type(exc).__name__, exc)
+        return False
+    frames.append(rows)
+    status.status, status.teams = "stale", len(wide)
+    status.data_date, status.note = day.isoformat(), "your uploaded file"
+    log.warning("%s failed (%s); using your uploaded file from %s", name, status.error, day)
+    return True
 
 
 def collect(
@@ -119,22 +159,12 @@ def collect(
                     status.status = "not_current"
                     log.info("%s: data is from %s, before this season; skipped", name, through)
                     continue
-            wide = source.parse(raw)
-            validate_wide(wide, name, min_teams=source.min_teams)
-            wide, unmatched = crosswalk.apply(name, wide)
-            status.unmatched = unmatched
-            if len(unmatched) > MAX_UNMATCHED:
-                raise ValueError(f"{len(unmatched)} unknown team names: {unmatched[:10]}")
-            # ESPN's name fields only seed teams.csv; keep them out of the metrics.
-            wide = wide.drop(columns=[c for c in wide.columns if c.startswith("espn_")])
-            rows = to_long(wide, name, as_of)
+            rows, wide = _rows(name, source, raw, crosswalk, as_of, status)
             paths.cache.mkdir(parents=True, exist_ok=True)
             rows.to_csv(paths.cache / f"{name}.csv", index=False)
             frames.append(rows)
             status.status, status.teams = "ok", len(wide)
             status.data_date = status.data_date or as_of
-            if unmatched:
-                log.warning("%s: unmatched team names %s (add to data/aliases.csv)", name, unmatched)
             log.info("%s: %d teams", name, len(wide))
         except NotConfigured as exc:
             status.status, status.error = "not_configured", str(exc)
@@ -142,6 +172,8 @@ def collect(
         except Exception as exc:  # one bad source must not stop the others
             status.error = f"{type(exc).__name__}: {exc}"
             cached = load_cached(paths.cache, name, today, max_days)
+            if _use_manual(name, source, cfg, crosswalk, today, max_days, paths, cached, status, frames):
+                continue
             if cached is not None:
                 frames.append(cached)
                 status.status = "stale"
@@ -182,6 +214,7 @@ def run(
     )
     player_status = players.run(
         cfg["season"], today, crosswalk, site_data=paths.site_data, cache_dir=paths.cache, fixtures=fixtures,
+        manual_dir=paths.manual,
     )
     meta = {
         "as_of": today.isoformat(),
