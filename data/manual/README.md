@@ -20,3 +20,7 @@ Rules:
   than the last successful download.
 - The site's badge shows **Uploaded** (blue dot) with the upload date, so it's clear it isn't a live download.
 - Next season the team file name changes (e.g. `2028_team_results.csv`).
+
+## One-tap option (iPhone)
+
+[IPHONE_SHORTCUT.md](IPHONE_SHORTCUT.md) sets up a home-screen shortcut that downloads both files on your phone, uploads them here and starts the update in one tap.
