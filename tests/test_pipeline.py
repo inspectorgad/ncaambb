@@ -189,3 +189,12 @@ def test_history_index_lists_only_dates_across_runs(fixtures_dir, tmp_path):
     pipeline.run(fixtures=fixtures_dir, paths=paths, today=TODAY + dt.timedelta(days=1))
     index = json.loads((paths.site_data / "history" / "index.json").read_text())
     assert index == ["2026-11-18", "2026-11-19"]
+
+
+def test_uploaded_source_does_not_count_toward_failure_limit(monkeypatch):
+    statuses = [pipeline.SourceStatus(source=n, status=s) for n, s in
+                [("torvik", "uploaded"), ("warrennolan", "failed"), ("bracketmatrix", "failed"), ("cbbd", "ok")]]
+    monkeypatch.setattr(pipeline, "run", lambda **k: (None, statuses))
+    assert pipeline.main(["--date", "2026-12-06"]) == 0
+    statuses.append(pipeline.SourceStatus(source="espn_bpi", status="stale"))
+    assert pipeline.main(["--date", "2026-12-06"]) == 1
