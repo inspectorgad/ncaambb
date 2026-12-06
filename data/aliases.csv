@@ -1,164 +1,369 @@
 source,source_name,team_id
+bracketmatrix,Abilene Christian,abilene-christian
+bracketmatrix,Air Force,air-force
 bracketmatrix,Akron,akron
 bracketmatrix,Alabama,alabama
+bracketmatrix,Alabama A&M,alabama-am
+bracketmatrix,Alabama State,alabama-state
+bracketmatrix,Alcorn State,alcorn-state
 bracketmatrix,American,american-university
+bracketmatrix,App State,app-state
 bracketmatrix,Arizona,arizona
 bracketmatrix,Arizona State,arizona-state
 bracketmatrix,Arkansas,arkansas
 bracketmatrix,Arkansas State,arkansas-state
+bracketmatrix,Arkansas-Pine Bluff,arkansas-pine-bluff
+bracketmatrix,Army,army
 bracketmatrix,Auburn,auburn
 bracketmatrix,Austin Peay,austin-peay
 bracketmatrix,BYU,byu
+bracketmatrix,Ball State,ball-state
 bracketmatrix,Baylor,baylor
 bracketmatrix,Bellarmine,bellarmine
 bracketmatrix,Belmont,belmont
 bracketmatrix,Bethune-Cookman,bethune-cookman
+bracketmatrix,Binghamton,binghamton
 bracketmatrix,Boise State,boise-state
+bracketmatrix,Boston College,boston-college
+bracketmatrix,Boston University,boston-university
+bracketmatrix,Bowling Green,bowling-green
+bracketmatrix,Bradley,bradley
+bracketmatrix,Brown,brown
+bracketmatrix,Bryant,bryant
+bracketmatrix,Bucknell,bucknell
+bracketmatrix,Buffalo,buffalo
+bracketmatrix,Butler,butler
+bracketmatrix,Cal Poly,cal-poly
+bracketmatrix,Cal State Bakersfield,cal-state-bakersfield
+bracketmatrix,Cal State Fullerton,cal-state-fullerton
+bracketmatrix,Cal State Northridge,cal-state-northridge
+bracketmatrix,California,california
+bracketmatrix,California Baptist,california-baptist
+bracketmatrix,Campbell,campbell
+bracketmatrix,Canisius,canisius
 bracketmatrix,Central Arkansas,central-arkansas
 bracketmatrix,Central Connecticut State,central-connecticut
 bracketmatrix,Central Florida,ucf
+bracketmatrix,Central Michigan,central-michigan
+bracketmatrix,Charleston Southern,charleston-southern
+bracketmatrix,Charlotte,charlotte
+bracketmatrix,Chattanooga,chattanooga
+bracketmatrix,Chicago State,chicago-state
 bracketmatrix,Cincinnati,cincinnati
 bracketmatrix,Clemson,clemson
+bracketmatrix,Cleveland State,cleveland-state
 bracketmatrix,Coastal Carolina,coastal-carolina
 bracketmatrix,Colgate,colgate
 bracketmatrix,College of Charleston,charleston
+bracketmatrix,Colorado,colorado
 bracketmatrix,Colorado State,colorado-state
+bracketmatrix,Columbia,columbia
 bracketmatrix,Connecticut,uconn
+bracketmatrix,Coppin State,coppin-state
+bracketmatrix,Cornell,cornell
 bracketmatrix,Creighton,creighton
+bracketmatrix,Dartmouth,dartmouth
+bracketmatrix,Davidson,davidson
+bracketmatrix,Dayton,dayton
 bracketmatrix,DePaul,depaul
+bracketmatrix,Delaware,delaware
+bracketmatrix,Delaware State,delaware-state
+bracketmatrix,Denver,denver
+bracketmatrix,Detroit Mercy,detroit-mercy
+bracketmatrix,Drake,drake
+bracketmatrix,Drexel,drexel
 bracketmatrix,Duke,duke
+bracketmatrix,Duquesne,duquesne
 bracketmatrix,E. Tennessee State,east-tennessee-state
+bracketmatrix,East Carolina,east-carolina
+bracketmatrix,East Texas A&M,east-texas-am
+bracketmatrix,Eastern Illinois,eastern-illinois
+bracketmatrix,Eastern Kentucky,eastern-kentucky
+bracketmatrix,Eastern Michigan,eastern-michigan
 bracketmatrix,Eastern Washington,eastern-washington
+bracketmatrix,Elon,elon
+bracketmatrix,Evansville,evansville
 bracketmatrix,Fairfield,fairfield
+bracketmatrix,Fairleigh Dickinson,fairleigh-dickinson
 bracketmatrix,Florida,florida
 bracketmatrix,Florida A&M,florida-am
+bracketmatrix,Florida Atlantic,florida-atlantic
+bracketmatrix,Florida Gulf Coast,florida-gulf-coast
+bracketmatrix,Florida International,florida-international
 bracketmatrix,Florida State,florida-state
+bracketmatrix,Fordham,fordham
+bracketmatrix,Fresno State,fresno-state
 bracketmatrix,Furman,furman
+bracketmatrix,Gardner-Webb,gardner-webb
+bracketmatrix,George Mason,george-mason
+bracketmatrix,George Washington,george-washington
 bracketmatrix,Georgetown,georgetown
 bracketmatrix,Georgia,georgia
+bracketmatrix,Georgia Southern,georgia-southern
+bracketmatrix,Georgia State,georgia-state
+bracketmatrix,Georgia Tech,georgia-tech
 bracketmatrix,Gonzaga,gonzaga
+bracketmatrix,Grambling,grambling
 bracketmatrix,Grand Canyon,grand-canyon
 bracketmatrix,Green Bay,green-bay
+bracketmatrix,Hampton,hampton
 bracketmatrix,Harvard,harvard
+bracketmatrix,Hawai'i,hawaii
 bracketmatrix,High Point,high-point
 bracketmatrix,Hofstra,hofstra
+bracketmatrix,Holy Cross,holy-cross
 bracketmatrix,Houston,houston
+bracketmatrix,Houston Christian,houston-christian
 bracketmatrix,Howard,howard
+bracketmatrix,IU Indianapolis,iu-indianapolis
 bracketmatrix,Idaho,idaho
+bracketmatrix,Idaho State,idaho-state
 bracketmatrix,Illinois,illinois
 bracketmatrix,Illinois State,illinois-state
 bracketmatrix,Illinois-Chicago,uic
+bracketmatrix,Incarnate Word,incarnate-word
 bracketmatrix,Indiana,indiana
+bracketmatrix,Indiana State,indiana-state
 bracketmatrix,Iona,iona
 bracketmatrix,Iowa,iowa
 bracketmatrix,Iowa State,iowa-state
+bracketmatrix,Jackson State,jackson-state
 bracketmatrix,Jacksonville,jacksonville
+bracketmatrix,Jacksonville State,jacksonville-state
 bracketmatrix,James Madison,james-madison
 bracketmatrix,Kansas,kansas
+bracketmatrix,Kansas City,kansas-city
+bracketmatrix,Kansas State,kansas-state
 bracketmatrix,Kennesaw State,kennesaw-state
 bracketmatrix,Kent State,kent-state
 bracketmatrix,Kentucky,kentucky
 bracketmatrix,LSU,lsu
+bracketmatrix,LSU New Orleans,lsu-new-orleans
+bracketmatrix,La Salle,la-salle
+bracketmatrix,Lafayette,lafayette
+bracketmatrix,Lamar,lamar
+bracketmatrix,Le Moyne,le-moyne
 bracketmatrix,Lehigh,lehigh
 bracketmatrix,Liberty,liberty
+bracketmatrix,Lindenwood,lindenwood
 bracketmatrix,Lipscomb,lipscomb
+bracketmatrix,Little Rock,little-rock
+bracketmatrix,Long Beach State,long-beach-state
 bracketmatrix,Long Island,long-island-university
+bracketmatrix,Longwood,longwood
+bracketmatrix,Louisiana Tech,louisiana-tech
 bracketmatrix,Louisiana-Lafayette,louisiana
 bracketmatrix,Louisville,louisville
+bracketmatrix,Loyola Chicago,loyola-chicago
+bracketmatrix,Loyola Marymount,loyola-marymount
 bracketmatrix,Loyola-Maryland,loyola-maryland
+bracketmatrix,Maine,maine
+bracketmatrix,Manhattan,manhattan
 bracketmatrix,Marist,marist
 bracketmatrix,Marquette,marquette
+bracketmatrix,Marshall,marshall
 bracketmatrix,Maryland,maryland
+bracketmatrix,Maryland Eastern Shore,maryland-eastern-shore
+bracketmatrix,Massachusetts,massachusetts
+bracketmatrix,Massachusetts-Lowell,umass-lowell
 bracketmatrix,McNeese State,mcneese
 bracketmatrix,Memphis,memphis
 bracketmatrix,Mercer,mercer
+bracketmatrix,Mercyhurst,mercyhurst
 bracketmatrix,Merrimack,merrimack
 bracketmatrix,Miami (FLA.),miami
 bracketmatrix,Miami (Ohio),miami-oh
 bracketmatrix,Michigan,michigan
 bracketmatrix,Michigan State,michigan-state
+bracketmatrix,Middle Tennessee,middle-tennessee
+bracketmatrix,Milwaukee,milwaukee
 bracketmatrix,Minnesota,minnesota
 bracketmatrix,Mississippi,ole-miss
+bracketmatrix,Mississippi State,mississippi-state
+bracketmatrix,Mississippi Valley State,mississippi-valley-state
 bracketmatrix,Missouri,missouri
+bracketmatrix,Missouri State,missouri-state
+bracketmatrix,Monmouth,monmouth
 bracketmatrix,Montana,montana
 bracketmatrix,Montana State,montana-state
 bracketmatrix,Morehead State,morehead-state
+bracketmatrix,Morgan State,morgan-state
+bracketmatrix,Mount St. Mary's,mount-st-marys
 bracketmatrix,Murray State,murray-state
 bracketmatrix,NC-Wilmington,unc-wilmington
 bracketmatrix,NJIT,njit
+bracketmatrix,Navy,navy
 bracketmatrix,Nebraska,nebraska
 bracketmatrix,Nevada,nevada
+bracketmatrix,New Hampshire,new-hampshire
+bracketmatrix,New Haven,new-haven
 bracketmatrix,New Mexico,new-mexico
 bracketmatrix,New Mexico State,new-mexico-state
+bracketmatrix,Niagara,niagara
+bracketmatrix,Nicholls,nicholls
+bracketmatrix,Norfolk State,norfolk-state
+bracketmatrix,North Alabama,north-alabama
 bracketmatrix,North Carolina,north-carolina
+bracketmatrix,North Carolina A&T,north-carolina-at
+bracketmatrix,North Carolina Central,north-carolina-central
 bracketmatrix,North Carolina State,nc-state
+bracketmatrix,North Dakota,north-dakota
 bracketmatrix,North Dakota State,north-dakota-state
+bracketmatrix,North Florida,north-florida
+bracketmatrix,North Texas,north-texas
+bracketmatrix,Northeastern,northeastern
+bracketmatrix,Northern Arizona,northern-arizona
 bracketmatrix,Northern Colorado,northern-colorado
+bracketmatrix,Northern Illinois,northern-illinois
+bracketmatrix,Northern Iowa,northern-iowa
 bracketmatrix,Northern Kentucky,northern-kentucky
+bracketmatrix,Northwestern,northwestern
+bracketmatrix,Northwestern State,northwestern-state
 bracketmatrix,Notre Dame,notre-dame
+bracketmatrix,Oakland,oakland
+bracketmatrix,Ohio,ohio
 bracketmatrix,Ohio State,ohio-state
 bracketmatrix,Oklahoma,oklahoma
 bracketmatrix,Oklahoma State,oklahoma-state
+bracketmatrix,Old Dominion,old-dominion
+bracketmatrix,Omaha,omaha
+bracketmatrix,Oral Roberts,oral-roberts
 bracketmatrix,Oregon,oregon
+bracketmatrix,Oregon State,oregon-state
+bracketmatrix,Pacific,pacific
+bracketmatrix,Penn State,penn-state
 bracketmatrix,Pennsylvania,pennsylvania
+bracketmatrix,Pepperdine,pepperdine
+bracketmatrix,Pittsburgh,pittsburgh
+bracketmatrix,Portland,portland
 bracketmatrix,Portland State,portland-state
 bracketmatrix,Prairie View A&M,prairie-view-am
+bracketmatrix,Presbyterian,presbyterian
+bracketmatrix,Princeton,princeton
 bracketmatrix,Providence,providence
 bracketmatrix,Purdue,purdue
+bracketmatrix,Purdue Fort Wayne,purdue-fort-wayne
 bracketmatrix,Queens,queens-university
+bracketmatrix,Quinnipiac,quinnipiac
+bracketmatrix,Radford,radford
+bracketmatrix,Rhode Island,rhode-island
+bracketmatrix,Rice,rice
+bracketmatrix,Richmond,richmond
+bracketmatrix,Rider,rider
 bracketmatrix,Robert Morris,robert-morris
+bracketmatrix,Rutgers,rutgers
+bracketmatrix,SE Louisiana,se-louisiana
+bracketmatrix,SIU Edwardsville,siu-edwardsville
 bracketmatrix,SMU,smu
 bracketmatrix,Sacramento State,sacramento-state
+bracketmatrix,Sacred Heart,sacred-heart
 bracketmatrix,Saint Louis,saint-louis
+bracketmatrix,Saint Peter's,saint-peters
+bracketmatrix,Sam Houston State,sam-houston
+bracketmatrix,Samford,samford
+bracketmatrix,San Diego,san-diego
 bracketmatrix,San Diego State,san-diego-state
+bracketmatrix,San Francisco,san-francisco
+bracketmatrix,San José State,san-jose-state
 bracketmatrix,Santa Clara,santa-clara
 bracketmatrix,Seattle,seattle-u
+bracketmatrix,Seton Hall,seton-hall
+bracketmatrix,Siena,siena
+bracketmatrix,South Alabama,south-alabama
+bracketmatrix,South Carolina,south-carolina
+bracketmatrix,South Carolina State,south-carolina-state
+bracketmatrix,South Carolina Upstate,south-carolina-upstate
+bracketmatrix,South Dakota,south-dakota
 bracketmatrix,South Dakota State,south-dakota-state
 bracketmatrix,South Florida,south-florida
 bracketmatrix,Southeast Missouri State,southeast-missouri-state
 bracketmatrix,Southern,southern
+bracketmatrix,Southern Illinois,southern-illinois
+bracketmatrix,Southern Indiana,southern-indiana
 bracketmatrix,Southern Miss,southern-miss
+bracketmatrix,Southern Utah,southern-utah
+bracketmatrix,St. Bonaventure,st-bonaventure
 bracketmatrix,St. John's,st-johns
+bracketmatrix,St. Joseph's,saint-josephs
 bracketmatrix,St. Mary's (CA),saint-marys
 bracketmatrix,St. Thomas,st-thomas
+bracketmatrix,Stanford,stanford
 bracketmatrix,Stephen F. Austin,stephen-f-austin
+bracketmatrix,Stetson,stetson
 bracketmatrix,Stonehill,stonehill
+bracketmatrix,Stony Brook,stony-brook
 bracketmatrix,Syracuse,syracuse
 bracketmatrix,TCU,tcu
 bracketmatrix,Tarleton State,tarleton-state
+bracketmatrix,Temple,temple
 bracketmatrix,Tennessee,tennessee
 bracketmatrix,Tennessee State,tennessee-state
+bracketmatrix,Tennessee Tech,tennessee-tech
 bracketmatrix,Tennessee-Martin,ut-martin
 bracketmatrix,Texas,texas
 bracketmatrix,Texas A&M,texas-am
+bracketmatrix,Texas A&M-Corpus Christi,texas-am-corpus-christi
+bracketmatrix,Texas Southern,texas-southern
+bracketmatrix,Texas State,texas-state
 bracketmatrix,Texas Tech,texas-tech
+bracketmatrix,Texas-Arlington,ut-arlington
+bracketmatrix,The Citadel,the-citadel
+bracketmatrix,Toledo,toledo
 bracketmatrix,Towson,towson
 bracketmatrix,Troy,troy
+bracketmatrix,Tulane,tulane
 bracketmatrix,Tulsa,tulsa
+bracketmatrix,UAB,uab
+bracketmatrix,UAlbany,ualbany
+bracketmatrix,UC Davis,uc-davis
 bracketmatrix,UC Irvine,uc-irvine
+bracketmatrix,UC Riverside,uc-riverside
 bracketmatrix,UC San Diego,uc-san-diego
 bracketmatrix,UC Santa Barbara,uc-santa-barbara
 bracketmatrix,UCLA,ucla
+bracketmatrix,UL Monroe,ul-monroe
 bracketmatrix,UMBC,umbc
+bracketmatrix,UNC Asheville,unc-asheville
+bracketmatrix,UNC Greensboro,unc-greensboro
 bracketmatrix,UNLV,unlv
 bracketmatrix,USC,usc
+bracketmatrix,UT Rio Grande Valley,ut-rio-grande-valley
+bracketmatrix,UTEP,utep
+bracketmatrix,UTSA,utsa
+bracketmatrix,Utah,utah
 bracketmatrix,Utah State,utah-state
+bracketmatrix,Utah Tech,utah-tech
 bracketmatrix,Utah Valley,utah-valley
 bracketmatrix,VCU,vcu
+bracketmatrix,VMI,vmi
+bracketmatrix,Valparaiso,valparaiso
 bracketmatrix,Vanderbilt,vanderbilt
 bracketmatrix,Vermont,vermont
 bracketmatrix,Villanova,villanova
 bracketmatrix,Virginia,virginia
 bracketmatrix,Virginia Tech,virginia-tech
+bracketmatrix,Wagner,wagner
+bracketmatrix,Wake Forest,wake-forest
+bracketmatrix,Washington,washington
+bracketmatrix,Washington State,washington-state
+bracketmatrix,Weber State,weber-state
+bracketmatrix,West Florida,west-florida
+bracketmatrix,West Georgia,west-georgia
 bracketmatrix,West Virginia,west-virginia
 bracketmatrix,Western Carolina,western-carolina
+bracketmatrix,Western Illinois,western-illinois
 bracketmatrix,Western Kentucky,western-kentucky
+bracketmatrix,Western Michigan,western-michigan
 bracketmatrix,Wichita State,wichita-state
+bracketmatrix,William & Mary,william-mary
 bracketmatrix,Winthrop,winthrop
 bracketmatrix,Wisconsin,wisconsin
+bracketmatrix,Wofford,wofford
 bracketmatrix,Wright State,wright-state
+bracketmatrix,Wyoming,wyoming
 bracketmatrix,Xavier,xavier
 bracketmatrix,Yale,yale
+bracketmatrix,Youngstown State,youngstown-state
 haslametrics,AR-Pine Bluff,arkansas-pine-bluff
 haslametrics,Abil. Christian,abilene-christian
 haslametrics,Air Force,air-force
