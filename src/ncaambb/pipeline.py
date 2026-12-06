@@ -241,7 +241,8 @@ def main(argv: list[str] | None = None) -> int:
     except RuntimeError as exc:
         log.error("%s", exc)
         return 1
-    broken = [s.source for s in statuses if s.status in ("failed", "stale", "uploaded")]
+    # A source running on your uploaded file has current data, so it doesn't count.
+    broken = [s.source for s in statuses if s.status in ("failed", "stale")]
     limit = load_sources_config().get("max_failed_sources", 3)
     if len(broken) >= limit:
         log.error("too many sources failed today: %s", broken)

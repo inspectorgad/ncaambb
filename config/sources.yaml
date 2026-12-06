@@ -8,7 +8,8 @@ active_window:
   start: "11-01"
   end: "04-15"
 
-# The pipeline exits non-zero when this many sources (or more) fail in one run.
+# The pipeline exits non-zero when this many sources (or more) fail in one run
+# (failed or stale; a source using your uploaded file doesn't count).
 max_failed_sources: 3
 
 # A failed source falls back to its last good download for up to this many days.

@@ -133,3 +133,20 @@ def test_bracketmatrix(raw):
     assert len(df) == 160
     duke = df.set_index("source_name").loc["Duke"]
     assert duke["avg_seed"] == 1.0 and duke["brackets"] == 52 and duke["consensus_seed"] == 1
+
+
+def test_bracketmatrix_merges_a_team_listed_twice():
+    from ncaambb.sources.bracketmatrix import _merge_duplicates
+    df = pd.DataFrame({
+        "source_name": ["Missouri", "Missouri State", "Missouri State"],
+        "conference": ["SEC", "CUSA", "CUSA"],
+        "consensus_seed": [8.0, None, None],
+        "avg_seed": [8.26, 14.0, 16.0],
+        "brackets": [23, 1, 3],
+    })
+    out = _merge_duplicates(df).set_index("source_name")
+    assert len(out) == 2
+    assert out.loc["Missouri State", "brackets"] == 4
+    assert out.loc["Missouri State", "avg_seed"] == 15.5
+    assert out.loc["Missouri", "avg_seed"] == 8.26
+    validate_wide(out.reset_index(), "bracketmatrix", min_teams=1)
