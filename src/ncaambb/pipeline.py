@@ -177,10 +177,15 @@ def collect(
                 continue
             if cached is not None:
                 frames.append(cached)
-                status.status = "stale"
                 status.teams = cached["team_id"].nunique()
                 status.data_date = str(cached["as_of"].iloc[0])
-                log.warning("%s failed (%s); using data from %s", name, status.error, status.data_date)
+                if status.data_date == today.isoformat():
+                    # an earlier run today got through: the data is current
+                    status.status, status.note = "ok", "downloaded earlier today"
+                    log.info("%s failed (%s); using today's earlier download", name, status.error)
+                else:
+                    status.status = "stale"
+                    log.warning("%s failed (%s); using data from %s", name, status.error, status.data_date)
             else:
                 log.error("%s failed: %s", name, status.error)
 

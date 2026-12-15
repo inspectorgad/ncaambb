@@ -198,3 +198,14 @@ def test_uploaded_source_does_not_count_toward_failure_limit(monkeypatch):
     assert pipeline.main(["--date", "2026-12-06"]) == 0
     statuses.append(pipeline.SourceStatus(source="espn_bpi", status="stale"))
     assert pipeline.main(["--date", "2026-12-06"]) == 1
+
+
+def test_failed_download_after_one_that_worked_today_stays_ok(fixtures_dir, tmp_path):
+    paths = make_paths(tmp_path)
+    pipeline.run(fixtures=fixtures_dir, paths=paths, today=TODAY)  # morning run gets through
+
+    broken = copy_fixtures(fixtures_dir, tmp_path / "fx", drop=("torvik",))
+    (broken / "torvik_broken.csv").write_text("rank,team\n1,Kansas\n")
+    _, statuses = pipeline.run(fixtures=broken, paths=paths, today=TODAY)  # later run is refused
+    torvik = next(s for s in statuses if s.source == "torvik")
+    assert (torvik.status, torvik.data_date, torvik.note) == ("ok", "2026-11-18", "downloaded earlier today")
