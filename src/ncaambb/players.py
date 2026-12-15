@@ -243,7 +243,8 @@ def _torvik(season: int, today: dt.date, cache_dir: Path, session,
         for path in sorted(cache_dir.glob("torvik_players_*.csv"), reverse=True):
             day = dt.date.fromisoformat(path.stem.rsplit("_", 1)[1])
             if (today - day).days <= STALE_DAYS:
-                options.append((day, 1, path.read_bytes(), f"stale ({day.isoformat()})"))
+                label = "ok" if day == today else f"stale ({day.isoformat()})"  # today's earlier download is current
+                options.append((day, 1, path.read_bytes(), label))
                 break
         if hit:
             raw, day = hit

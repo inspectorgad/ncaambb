@@ -93,3 +93,17 @@ def test_uploaded_player_file_is_used(fixtures_dir, tmp_path):
 def test_browser_name_for_player_file_is_recognized(tmp_path):
     (tmp_path / "trank_data.csv").write_text("x")
     assert manual.find("torvik_players", 2027, dt.date.today(), 3, tmp_path) is not None
+
+
+def test_player_download_from_earlier_today_is_ok(fixtures_dir, tmp_path):
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    (cache / f"torvik_players_{TODAY.isoformat()}.csv").write_bytes(
+        gzip.decompress((fixtures_dir / "torvik_players_2027.csv.gz").read_bytes()))
+
+    class Refuses:
+        def get(self, *a, **k):
+            raise players.requests.ConnectionError("403")
+
+    df, label = players._torvik(2027, TODAY, cache, Refuses(), tmp_path / "none")
+    assert df is not None and label == "ok"

@@ -296,7 +296,7 @@ The home-court value and the 11-point typical miss are set in `config/weights.ya
 
 The badges under the title show each source's status on the latest run:
 - **OK** (green dot): downloaded today.
-- **Stale** (amber dot): today's download failed, so the last good download (up to 3 days old) is in use. Hover over the badge to see its date.
+- **Stale** (amber dot): the latest download failed, so the last good download (from an earlier day, up to 3 days old) is in use. Hover over the badge to see its date. If an earlier update the same day got through, the badge stays **OK**.
 - **Uploaded** (blue dot): today's download failed, so a file you downloaded yourself and uploaded (up to 3 days old) is in use. Hover over the badge to see the upload date. See [Files you upload yourself](https://github.com/inspectorgad/ncaambb#files-you-upload-yourself) in the README.
 - **Failed** (red dot): no usable data.
 - **Not yet this season** (hollow dot): the source still shows last season, e.g. NET before early December.
