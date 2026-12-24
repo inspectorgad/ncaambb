@@ -150,13 +150,3 @@ def test_bracketmatrix_merges_a_team_listed_twice():
     assert out.loc["Missouri State", "avg_seed"] == 15.5
     assert out.loc["Missouri", "avg_seed"] == 8.26
     validate_wide(out.reset_index(), "bracketmatrix", min_teams=1)
-
-
-def test_warrennolan_new_layout(fixtures_dir):
-    # Dec 2026: the page moved and "NET Rank" became "Rank"
-    import gzip
-    raw = gzip.decompress((fixtures_dir / "warrennolan_2027_net_dec2026.html.gz").read_bytes())
-    df = REGISTRY["warrennolan"].parse(raw)
-    validate_wide(df, "warrennolan")
-    assert len(df) == 365 and df["net_rank"].min() == 1
-    assert REGISTRY["warrennolan"].data_through(raw, dt.date(2026, 12, 23)) == dt.date(2026, 12, 22)

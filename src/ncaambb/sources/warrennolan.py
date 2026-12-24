@@ -1,8 +1,4 @@
-"""Warren Nolan NET page (HTML table).
-
-In Dec 2026 the page moved (the old address redirects) and its "NET Rank"
-column became "Rank"; both layouts are read.
-"""
+"""Warren Nolan NET page (HTML table)."""
 
 from __future__ import annotations
 
@@ -23,17 +19,12 @@ class WarrenNolan(Source):
 
     @staticmethod
     def parse(raw: bytes) -> pd.DataFrame:
-        try:
-            t = html_table(raw, {"Team", "Record", "NET Rank"})
-            rank = "NET Rank"
-        except ValueError:
-            t = html_table(raw, {"Team", "Record", "Rank"})
-            rank = "Rank"
+        t = html_table(raw, {"Team", "Record", "NET Rank"})
         out = pd.DataFrame(
             {
                 "source_name": t["Team"].astype(str).str.strip(),
                 "record": t["Record"].astype(str),
-                "net_rank": pd.to_numeric(t[rank], errors="coerce"),
+                "net_rank": pd.to_numeric(t["NET Rank"], errors="coerce"),
             }
         )
         out["wins"], out["losses"] = split_record(out["record"])

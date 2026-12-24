@@ -35,7 +35,7 @@ sources:
     url: "https://api.collegebasketballdata.com/ratings/adjusted?season={season}"
   warrennolan:
     enabled: true
-    url: "https://www.warrennolan.com/mens-college-basketball/d1/{season}/net/rankings"
+    url: "https://www.warrennolan.com/basketball/{season}/net"
   ncaa_net:
     enabled: true
     # Usually first published in early December; skipped until it covers this season.
