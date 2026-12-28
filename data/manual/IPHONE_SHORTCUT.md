@@ -14,7 +14,7 @@ One tap on your home screen does the following:
 
 4. Both repos rebuild their dashboards by themselves: an upload to `data/manual/` starts the Daily update. Allow up to 30 minutes for the men's site (each upload starts an update, and they run one after another) and a few minutes for the women's.
 
-Setup takes about 20 minutes, once. After that, tap it every two or three days.
+Setup takes about 10 minutes with a Mac (Step 2, the quick way), or about 20 minutes building it by hand. You only do it once. After that, tap it every two or three days.
 
 ---
 
@@ -33,7 +33,25 @@ The token can change files in those two repos and nothing else. It lives only in
 
 ---
 
-## Step 2: Build the shortcut
+## Step 2, the quick way: sign the ready-made shortcut on your Mac
+
+[`Refresh_Torvik_unsigned.shortcut`](Refresh_Torvik_unsigned.shortcut) in this folder is the shortcut below, already built. It contains no token: your iPhone asks for it when you add the shortcut. iPhones only add shortcuts that have been signed, so sign it once on your Mac first. Any Mac on macOS 12 Monterey or later works, Intel included, signed in to iCloud.
+
+1. **Download it on the Mac:** open https://github.com/inspectorgad/ncaambb/raw/main/data/manual/Refresh_Torvik_unsigned.shortcut. It saves to **Downloads**.
+2. **Sign it:** open **Terminal** (Applications → Utilities) and paste:
+
+   ```bash
+   cd ~/Downloads && shortcuts sign --mode anyone --input Refresh_Torvik_unsigned.shortcut --output "Refresh Torvik.shortcut"
+   ```
+
+   It takes a few seconds and creates **Refresh Torvik.shortcut** next to the original. If it says the command isn't found, the Mac's macOS is too old; use the long way below.
+3. **Send it to your iPhone:** in Finder, right-click **Refresh Torvik.shortcut** → **Share → AirDrop** → your iPhone.
+4. **Add it:** on the iPhone, it opens in Shortcuts. Tap **Add Shortcut**. When asked, paste the token from Step 1.
+5. **Put it on your home screen:** in Shortcuts, long-press **Refresh Torvik** → **Share → Add to Home Screen**.
+
+Then go to Step 3 and test it. If the import looks wrong or the test fails at an odd step, tell Claude what the alert said, or build it the long way below.
+
+## Step 2, the long way: build the shortcut by hand
 
 Open **Shortcuts** → **+** → name it **Refresh Torvik**. Add these actions in order. Search the action list by the name in **bold**.
 
