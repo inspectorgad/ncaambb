@@ -7,6 +7,10 @@ on:
     # run is harmless (same-day snapshot is just refreshed) and gives a failed
     # source such as Torvik another chance the same day.
     - cron: "43 16 * * *"   # 16:43 UTC ≈ 11:43 AM ET
+  # Torvik files uploaded to data/manual/ (by hand or by the iPhone shortcut) rebuild the site right away.
+  push:
+    branches: [main]
+    paths: ["data/manual/**"]
   workflow_dispatch:
     inputs:
       force:
