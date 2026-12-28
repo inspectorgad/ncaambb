@@ -23,4 +23,4 @@ Rules:
 
 ## One-tap option (iPhone)
 
-[IPHONE_SHORTCUT.md](IPHONE_SHORTCUT.md) sets up a home-screen shortcut that downloads both files on your phone, uploads them here and starts the update in one tap.
+[IPHONE_SHORTCUT.md](IPHONE_SHORTCUT.md) sets up a home-screen shortcut that downloads the men's and women's Torvik files on your phone and uploads them here and to the women's repo in one tap. Any upload to this folder starts the Daily update by itself.
